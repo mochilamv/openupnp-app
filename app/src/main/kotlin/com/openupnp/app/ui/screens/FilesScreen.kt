@@ -1,5 +1,6 @@
 package com.openupnp.app.ui.screens
 
+import android.view.HapticFeedbackConstants
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -39,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -224,8 +226,10 @@ private fun ServerPowerPillButton(
     onClick: () -> Unit,
 ) {
     val extendedColors = LocalDlnaColors.current
+    val view = LocalView.current
     val isRunning = serverState == ServerState.RUNNING
     val isStarting = serverState == ServerState.STARTING
+    val willStart = !isRunning && !isStarting
 
     val cardBrush = if (isRunning) extendedColors.stopCardGrad else extendedColors.accentGrad
     val cardBorder = if (isRunning) extendedColors.stopBorder else extendedColors.accentBorder
@@ -258,7 +262,15 @@ private fun ServerPowerPillButton(
                 borderColor = cardBorder,
                 shape = RoundedCornerShape(26.dp),
             )
-            .clickable(enabled = !isStarting, onClick = onClick)
+            .clickable(
+                enabled = !isStarting,
+                onClick = {
+                    if (willStart) {
+                        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                    }
+                    onClick()
+                },
+            )
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),

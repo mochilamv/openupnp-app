@@ -1,5 +1,6 @@
 package com.openupnp.app.ui.screens
 
+import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -68,6 +70,7 @@ fun StatusScreen(
     modifier: Modifier = Modifier,
 ) {
     val extendedColors = LocalDlnaColors.current
+    val view = LocalView.current
     val logs by logsFlow.collectAsStateWithLifecycle()
 
     val appName = stringResource(R.string.app_name)
@@ -217,7 +220,10 @@ fun StatusScreen(
                         brush = if (!isRunning && !isStarting) extendedColors.accentGrad else extendedColors.disabledGrad,
                         borderColor = if (!isRunning && !isStarting) Color.Transparent else extendedColors.disabledBorder,
                         contentColor = if (!isRunning && !isStarting) extendedColors.onAccent else extendedColors.disabledText,
-                        onClick = onStart,
+                        onClick = {
+                            view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                            onStart()
+                        },
                         modifier = Modifier.weight(1f),
                     )
                     QuickActionButton(
