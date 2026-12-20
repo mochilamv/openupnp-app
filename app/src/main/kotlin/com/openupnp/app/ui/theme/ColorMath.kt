@@ -46,8 +46,8 @@ data class TonalPaletteArgs(
  */
 object ColorMath {
     const val DEFAULT_HEX_FALLBACK = 0xFF8B5CF6.toInt()
-    const val INK_DARK = 0xFF14141A.toInt()
-    const val INK_LIGHT = 0xFFF8F8FB.toInt()
+    const val INK_DARK = 0xFF000000.toInt()
+    const val INK_LIGHT = 0xFFFFFFFF.toInt()
 
     fun argb(a: Int, r: Int, g: Int, b: Int): Int {
         val ca = a.coerceIn(0, 255)
@@ -243,22 +243,22 @@ object ColorMath {
         customAccentHex: String = "",
     ): TonalPaletteArgs {
         val appBg = if (isDark) 0xFF000000.toInt() else 0xFFFFFFFF.toInt()
-        val textPrimary = if (isDark) 0xFFF1F1F5.toInt() else 0xFF16161C.toInt()
-        val textSecondary = if (isDark) 0xFFA0A0AC.toInt() else 0xFF575764.toInt()
-        val textMuted = if (isDark) 0xFF767684.toInt() else 0xFF747482.toInt()
+        val textPrimary = if (isDark) 0xFFFFFFFF.toInt() else 0xFF16161C.toInt()
+        val textSecondary = if (isDark) 0xFFC8C8C8.toInt() else 0xFF575764.toInt()
+        val textMuted = if (isDark) 0xFF9E9E9E.toInt() else 0xFF747482.toInt()
 
-        // Default neutral surface ramps.
-        var cardTop = if (isDark) 0xFF2A2A34.toInt() else 0xFFFAFAFC.toInt()
-        var cardBottom = if (isDark) 0xFF111116.toInt() else 0xFFE7E7EE.toInt()
-        var innerTop = if (isDark) 0xFF32323E.toInt() else 0xFFFFFFFF.toInt()
-        var innerBottom = if (isDark) 0xFF1B1B24.toInt() else 0xFFE3E3EB.toInt()
-        var chipTop = if (isDark) 0xFF2D2D38.toInt() else 0xFFF9F9FC.toInt()
-        var chipBottom = if (isDark) 0xFF17171E.toInt() else 0xFFE6E6EE.toInt()
-        var bottomBarTop = if (isDark) 0xFF1C1C24.toInt() else 0xFFFAFAFC.toInt()
-        var bottomBarBottom = if (isDark) 0xFF0F0F14.toInt() else 0xFFEAEAF1.toInt()
-        var sheetTop = if (isDark) 0xFF25252E.toInt() else 0xFFFCFCFE.toInt()
-        var sheetBottom = if (isDark) 0xFF111117.toInt() else 0xFFEAEAF0.toInt()
-        var sheetLabelBg = if (isDark) 0xFF202028.toInt() else 0xFFF7F7FA.toInt()
+        // Default pure AMOLED black surfaces in dark mode; soft light surfaces in light mode.
+        var cardTop = if (isDark) 0xFF000000.toInt() else 0xFFFAFAFC.toInt()
+        var cardBottom = if (isDark) 0xFF000000.toInt() else 0xFFE7E7EE.toInt()
+        var innerTop = if (isDark) 0xFF000000.toInt() else 0xFFFFFFFF.toInt()
+        var innerBottom = if (isDark) 0xFF000000.toInt() else 0xFFE3E3EB.toInt()
+        var chipTop = if (isDark) 0xFF000000.toInt() else 0xFFF9F9FC.toInt()
+        var chipBottom = if (isDark) 0xFF000000.toInt() else 0xFFE6E6EE.toInt()
+        var bottomBarTop = if (isDark) 0xFF000000.toInt() else 0xFFFAFAFC.toInt()
+        var bottomBarBottom = if (isDark) 0xFF000000.toInt() else 0xFFEAEAF1.toInt()
+        var sheetTop = if (isDark) 0xFF000000.toInt() else 0xFFFCFCFE.toInt()
+        var sheetBottom = if (isDark) 0xFF000000.toInt() else 0xFFEAEAF0.toInt()
+        var sheetLabelBg = if (isDark) 0xFF000000.toInt() else 0xFFF7F7FA.toInt()
 
         val effectiveMode = when {
             accentMode == AccentMode.HEX && !HexColorValidator.isValid(customAccentHex) -> AccentMode.MONO
@@ -278,14 +278,14 @@ object ColorMath {
         when (effectiveMode) {
             AccentMode.MONO -> {
                 if (isDark) {
-                    accentStart = 0xFFEFEFF5.toInt()
-                    accentEnd = 0xFFBFBFCC.toInt()
-                    accentSolid = 0xFFD8D8E2.toInt()
-                    accentText = 0xFFE5E5ED.toInt()
-                    onAccent = 0xFF141418.toInt()
-                    accentContainer = withAlpha(0xFFFFFFFF.toInt(), 0.12f)
-                    accentIconBox = withAlpha(0xFF000000.toInt(), 0.16f)
-                    accentBorder = withAlpha(0xFFFFFFFF.toInt(), 0.20f)
+                    accentStart = 0xFFFFFFFF.toInt()
+                    accentEnd = 0xFFFFFFFF.toInt()
+                    accentSolid = 0xFFFFFFFF.toInt()
+                    accentText = 0xFFFFFFFF.toInt()
+                    onAccent = 0xFF000000.toInt()
+                    accentContainer = 0xFF000000.toInt()
+                    accentIconBox = withAlpha(0xFF000000.toInt(), 0.14f)
+                    accentBorder = 0xFFFFFFFF.toInt()
                 } else {
                     accentStart = 0xFF3A3A44.toInt()
                     accentEnd = 0xFF17171C.toInt()
@@ -306,17 +306,17 @@ object ColorMath {
                 val satScale = (hsl.s / 45.0).coerceIn(0.15, 1.0)
 
                 if (isDark) {
-                    cardTop = hslToArgb(h, 19.0 * satScale, 19.0)
-                    cardBottom = hslToArgb(h, 14.0 * satScale, 8.5)
-                    innerTop = hslToArgb(h, 20.0 * satScale, 23.0)
-                    innerBottom = hslToArgb(h, 15.0 * satScale, 11.5)
-                    chipTop = hslToArgb(h, 20.0 * satScale, 20.5)
-                    chipBottom = hslToArgb(h, 14.0 * satScale, 10.0)
-                    bottomBarTop = hslToArgb(h, 17.0 * satScale, 13.0)
-                    bottomBarBottom = hslToArgb(h, 13.0 * satScale, 6.5)
-                    sheetTop = hslToArgb(h, 18.0 * satScale, 17.5)
-                    sheetBottom = hslToArgb(h, 14.0 * satScale, 8.0)
-                    sheetLabelBg = hslToArgb(h, 17.0 * satScale, 15.0)
+                    cardTop = hslToArgb(h, 24.0 * satScale, 6.0)
+                    cardBottom = hslToArgb(h, 18.0 * satScale, 2.5)
+                    innerTop = hslToArgb(h, 24.0 * satScale, 8.0)
+                    innerBottom = hslToArgb(h, 18.0 * satScale, 3.5)
+                    chipTop = hslToArgb(h, 22.0 * satScale, 7.0)
+                    chipBottom = hslToArgb(h, 16.0 * satScale, 3.0)
+                    bottomBarTop = hslToArgb(h, 18.0 * satScale, 4.0)
+                    bottomBarBottom = hslToArgb(h, 14.0 * satScale, 1.5)
+                    sheetTop = hslToArgb(h, 20.0 * satScale, 6.0)
+                    sheetBottom = hslToArgb(h, 14.0 * satScale, 2.0)
+                    sheetLabelBg = hslToArgb(h, 18.0 * satScale, 5.0)
 
                     val ssEff = satScale.coerceAtLeast(0.25)
                     val ramp = enforceAccentGradientContrast(

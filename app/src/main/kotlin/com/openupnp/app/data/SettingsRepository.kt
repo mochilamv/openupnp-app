@@ -52,7 +52,7 @@ data class AppSettings(
     val httpPort: Int = DlnaDefaults.HTTP_PORT,
     val includeSubfolders: Boolean = DlnaDefaults.INCLUDE_SUBFOLDERS,
     val disableActivationVibration: Boolean = false,
-    val accentMode: AccentMode = AccentMode.MONET,
+    val accentMode: AccentMode = AccentMode.MONO,
     val customAccentHex: String = "",
     val safTreeUri: String? = null,
     val serverUdn: String = "",
@@ -76,7 +76,7 @@ class SettingsRepository(private val context: Context) {
         val safePort = rawPort.coerceIn(DlnaDefaults.MIN_PORT, DlnaDefaults.MAX_PORT)
         val rawName = prefs[Keys.FRIENDLY_NAME]?.trim().orEmpty()
         val rawMode = prefs[Keys.ACCENT_MODE]
-        val parsedMode = AccentMode.entries.firstOrNull { it.name == rawMode } ?: AccentMode.MONET
+        val parsedMode = AccentMode.entries.firstOrNull { it.name == rawMode } ?: AccentMode.MONO
         val normalizedHex = HexColorValidator.normalize(prefs[Keys.CUSTOM_ACCENT_HEX].orEmpty())
         val effectiveHex = if (HexColorValidator.isValid(normalizedHex)) normalizedHex else ""
         val effectiveMode = if (parsedMode == AccentMode.HEX && effectiveHex.isEmpty()) {
@@ -163,7 +163,7 @@ class SettingsRepository(private val context: Context) {
             prefs[Keys.HTTP_PORT] = DlnaDefaults.HTTP_PORT
             prefs[Keys.INCLUDE_SUBFOLDERS] = DlnaDefaults.INCLUDE_SUBFOLDERS
             prefs[Keys.DISABLE_ACTIVATION_VIBRATION] = false
-            prefs[Keys.ACCENT_MODE] = AccentMode.MONET.name
+            prefs[Keys.ACCENT_MODE] = AccentMode.MONO.name
             prefs[Keys.CUSTOM_ACCENT_HEX] = ""
         }
     }

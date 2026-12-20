@@ -556,7 +556,7 @@ fun SettingsSheet(
                             portInput = DlnaDefaults.HTTP_PORT.toString()
                             includeSubfolders = DlnaDefaults.INCLUDE_SUBFOLDERS
                             disableActivationVibration = false
-                            dynamicColors = true
+                            dynamicColors = false
                             hexInput = ""
                         }
                         .padding(horizontal = 10.dp, vertical = 8.dp),
