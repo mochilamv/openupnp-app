@@ -77,7 +77,7 @@ Never commit keystores, passwords, or `local.properties`.
 
 ## Runtime Specifications
 
-- Version: `1.0.3`, `versionCode 4`
+- Version: `1.0.4`, `versionCode 5`
 - Package ID: `com.openupnp.app`
 - Default DLNA friendly name: `OpenUPnP`
 - Default HTTP port: `8080`, valid range `1024..65535`
