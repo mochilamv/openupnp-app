@@ -8,8 +8,8 @@
     <group
         android:translateX="54"
         android:translateY="54"
-        android:scaleX="0.12023"
-        android:scaleY="0.12023">
+        android:scaleX="0.085"
+        android:scaleY="0.085">
         <path
             android:fillType="evenOdd"
             android:pathData="M 238 -45.03 A 52 52 0 0 1 238 45.03 L -80 228.63 A 52 52 0 0 1 -158 183.6 L -158 -183.6 A 52 52 0 0 1 -80 -228.63 Z M 143 19.05 A 22 22 0 0 0 143 -19.05 L -55 -133.37 A 22 22 0 0 0 -88 -114.32 L -88 114.32 A 22 22 0 0 0 -55 133.37 Z">
