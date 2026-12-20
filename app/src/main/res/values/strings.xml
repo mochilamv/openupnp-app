@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenUPnP</string>
+
+    <!-- Theme toggle labels -->
+    <string name="theme_dark">Preto</string>
+    <string name="theme_light">Branco</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_files">Arquivos</string>
+    <string name="nav_status">Status</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_open_settings">Abrir configurações</string>
+    <string name="cd_refresh_media">Atualizar lista de mídias</string>
+
+    <!-- Status card -->
+    <string name="status_title_online">Servidor · Online</string>
+    <string name="status_title_offline">Servidor · Offline</string>
+    <string name="status_title_starting">Servidor · Iniciando</string>
+    <string name="status_title_error">Servidor · Erro</string>
+
+    <string name="status_state_streaming">Transmitindo</string>
+    <string name="status_state_starting">Iniciando</string>
+    <string name="status_state_attention">Erro</string>
+    <string name="status_state_inactive">Inativo</string>
+
+    <string name="status_subtitle_endpoint_clean">%1$s:%2$d</string>
+    <string name="status_subtitle_no_wifi_clean">Sem Wi-Fi · Porta %1$d</string>
+
+    <!-- Primary and secondary actions -->
+    <string name="action_start_server">Iniciar servidor</string>
+    <string name="action_stop_server">Parar servidor</string>
+    <string name="action_starting_server">Iniciando…</string>
+    <string name="action_start_server_subtitle">Toque para transmitir para sua TV</string>
+    <string name="action_stop_server_subtitle">Toque para encerrar na rede local</string>
+    <string name="action_starting_server_subtitle">Preparando descoberta na rede local</string>
+
+    <string name="action_choose_folder">Escolher pasta</string>
+    <string name="action_pick_folder_short">Selecionar pasta</string>
+    <string name="folder_none_selected">Nenhuma pasta selecionada</string>
+
+    <string name="action_start">Iniciar</string>
+    <string name="action_stop">Parar</string>
+    <string name="action_restart">Reiniciar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_clear_logs">Limpar</string>
+    <string name="action_use_suggested_port">Usar porta %1$d</string>
+    <string name="action_review_network_permission">Permitir acesso à rede local</string>
+
+    <!-- Media section -->
+    <string name="shared_media_header_zero">Mídias compartilhadas · 0 arquivos</string>
+    <string name="shared_media_header_one">Mídias compartilhadas · 1 arquivo</string>
+    <string name="shared_media_header_many">Mídias compartilhadas · %1$d arquivos</string>
+
+    <string name="filter_all">Todos</string>
+    <string name="filter_videos">Vídeos</string>
+    <string name="filter_audio">Áudios</string>
+    <string name="filter_images">Imagens</string>
+
+    <string name="media_type_video">Vídeo</string>
+    <string name="media_type_audio">Áudio</string>
+    <string name="media_type_image">Imagem</string>
+    <string name="media_item_meta">%1$s · %2$s</string>
+
+    <string name="media_indexing">Indexando arquivos da pasta…</string>
+    <string name="media_empty_no_folder">Escolha uma pasta para compartilhar vídeos, áudios e imagens na rede.</string>
+    <string name="media_empty_folder">Nenhum arquivo compatível encontrado nesta pasta.</string>
+    <string name="media_empty_filter">Nenhum arquivo corresponde ao filtro selecionado.</string>
+
+    <!-- Storage volume labels -->
+    <string name="storage_internal">Armazenamento interno</string>
+    <string name="storage_external">Armazenamento externo</string>
+    <string name="storage_downloads">Downloads</string>
+
+    <!-- Status tab -->
+    <string name="status_section_network">Rede e serviço</string>
+    <string name="status_label_ipv4">IPv4 local</string>
+    <string name="status_label_interface">Interface Wi-Fi</string>
+    <string name="status_label_port">Porta HTTP</string>
+    <string name="status_label_service">Serviço em primeiro plano</string>
+
+    <string name="value_unavailable">Indisponível</string>
+    <string name="value_disconnected">Desconectado</string>
+
+    <string name="fgs_state_running">Ativo</string>
+    <string name="fgs_state_starting">Iniciando</string>
+    <string name="fgs_state_stopped">Inativo</string>
+    <string name="fgs_state_error">Erro</string>
+
+    <string name="status_section_media_counts">Mídias indexadas</string>
+    <string name="status_section_logs">Atividade do servidor</string>
+    <string name="logs_empty">Nenhum evento registrado ainda.</string>
+
+    <!-- Friendly activity feed -->
+    <string name="activity_started_title">Servidor iniciado</string>
+    <string name="activity_started_desc">%1$s em %2$s</string>
+    <string name="activity_stopped_title">Servidor parado</string>
+    <string name="activity_stopped_desc">Encerrado na rede local</string>
+    <string name="activity_error_title">Falha no servidor</string>
+    <string name="activity_error_desc_fallback">Verifique a conexão Wi-Fi e a pasta selecionada</string>
+    <string name="activity_error_wifi">Wi-Fi desconectado</string>
+    <string name="activity_error_saf_missing">Nenhuma pasta selecionada</string>
+    <string name="activity_error_saf_invalid">Permissão da pasta inválida ou revogada</string>
+    <string name="activity_error_port">Porta HTTP em uso por outro aplicativo</string>
+    <string name="activity_error_local_network">Acesso à rede local bloqueado</string>
+    <string name="activity_error_multicast">Falha ao iniciar descoberta SSDP</string>
+    <string name="activity_streaming_title">Transmitindo mídia</string>
+    <string name="activity_streaming_desc">%1$s · %2$s</string>
+    <string name="activity_client_title">Player conectado</string>
+    <string name="activity_client_desc">Dispositivo %1$s</string>
+
+    <!-- Settings modal -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_friendly_name_label">Nome do servidor na TV</string>
+    <string name="settings_port_label">Porta HTTP</string>
+    <string name="settings_port_hint">Padrão: 8080 (intervalo %1$d–%2$d)</string>
+    <string name="settings_port_error_empty">Informe uma porta HTTP.</string>
+    <string name="settings_port_error_number">Digite apenas números.</string>
+    <string name="settings_port_error_range">Informe um número inteiro entre %1$d e %2$d.</string>
+
+    <string name="settings_subfolders_title">Incluir subpastas</string>
+    <string name="settings_subfolders_subtitle">Indexa arquivos dentro de diretórios internos.</string>
+
+    <string name="settings_dynamic_colors_title">Tema de cores dinâmicas</string>
+    <string name="settings_dynamic_colors_subtitle">Usa as cores do papel de parede (Monet)</string>
+    <string name="settings_accent_hex_title">Cor de destaque (Hex)</string>
+    <string name="settings_accent_mono_button">Monocromático</string>
+    <string name="settings_accent_hex_placeholder">#RRGGBB ou vazio</string>
+    <string name="settings_accent_hex_helper_mono">Modo atual: Monocromático (neutro sem cor).</string>
+    <string name="settings_accent_hex_helper_valid">Pré-visualização válida: %1$s</string>
+    <string name="settings_accent_hex_helper_invalid">Use o formato #RRGGBB (ex.: #38BDF8).</string>
+    <string name="settings_accent_hex_helper_default">Ex.: #8B5CF6, #38BDF8 ou deixe em Monocromático.</string>
+
+    <string name="settings_reset_defaults">Restaurar padrões</string>
+
+    <string name="settings_battery_title">Economia de energia</string>
+    <string name="settings_battery_notice">Para evitar quedas durante filmes na TV, permita que o app ignore a otimização de bateria do sistema.</string>
+    <string name="settings_battery_notice_exempt">O aplicativo está livre da otimização de bateria para manter transmissões estáveis.</string>
+    <string name="settings_battery_action">Otimização de bateria</string>
+    <string name="settings_battery_action_exempt">Isenção ativada ✓</string>
+
+    <!-- DLNA containers exposed to TVs -->
+    <string name="dlna_container_all">Todos</string>
+    <string name="dlna_container_videos">Vídeos</string>
+    <string name="dlna_container_audio">Áudios</string>
+    <string name="dlna_container_images">Imagens</string>
+
+    <!-- Foreground Service notification -->
+    <string name="notification_channel_name">OpenUPnP ativo</string>
+    <string name="notification_channel_description">Mantém o servidor de mídia local em execução para sua Smart TV.</string>
+    <string name="notification_title_starting">Iniciando OpenUPnP…</string>
+    <string name="notification_title_running">OpenUPnP ativo</string>
+    <string name="notification_content_running">%1$s · %2$s</string>
+
+    <!-- Actionable PT-BR errors -->
+    <string name="error_wifi_disconnected">Wi-Fi desconectado. Conecte o celular à mesma rede Wi-Fi da TV e tente novamente.</string>
+    <string name="error_saf_missing">Nenhuma pasta selecionada. Escolha uma pasta de mídia antes de iniciar.</string>
+    <string name="error_saf_invalid">Permissão da pasta inválida ou revogada. Selecione a pasta novamente.</string>
+    <string name="error_port_occupied">A porta %1$d está em uso por outro aplicativo. Escolha outra porta em Configurações.</string>
+    <string name="error_port_occupied_suggested">A porta %1$d está ocupada. Tente usar a porta livre %2$d.</string>
+    <string name="error_local_network_blocked">Acesso à rede local bloqueado pelo sistema. Libere a permissão de rede local para este aplicativo.</string>
+    <string name="error_multicast_bind_failed">Não foi possível iniciar a descoberta SSDP na rede Wi-Fi. Verifique o roteador ou reinicie o Wi-Fi.</string>
+    <string name="error_unexpected">Falha ao iniciar o servidor: %1$s</string>
+</resources>

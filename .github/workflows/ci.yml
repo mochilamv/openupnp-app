@@ -1,0 +1,105 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Test, Lint, and Build APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Accept Android SDK licenses
+        shell: bash
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          SDKMANAGER=""
+          for candidate in \
+            "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" \
+            "$SDK_ROOT/cmdline-tools/bin/sdkmanager" \
+            "$SDK_ROOT/tools/bin/sdkmanager"; do
+            if [ -x "$candidate" ]; then
+              SDKMANAGER="$candidate"
+              break
+            fi
+          done
+          if [ -n "$SDKMANAGER" ]; then
+            set +o pipefail
+            yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          fi
+
+      - name: Ensure gradlew is executable
+        run: chmod +x gradlew
+
+      - name: Run unit tests and Android lint
+        run: ./gradlew :dlna-core:test :app:testDebugUnitTest :app:lintDebug --no-daemon --stacktrace
+
+      - name: Build debug and release APKs
+        run: ./gradlew :app:assembleDebug :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Align release APK and compute SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
+          BT_DIR="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
+          VERSION="$(sed -nE 's/^[[:space:]]*versionName[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          OUT_DIR="app/build/outputs/apk/ci"
+          mkdir -p "$OUT_DIR"
+
+          UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
+          ALIGNED="$OUT_DIR/OpenUPnP-v${VERSION}-arm64-v8a-unsigned.apk"
+          DEBUG_DST="$OUT_DIR/OpenUPnP-v${VERSION}-debug.apk"
+
+          cp app/build/outputs/apk/debug/app-debug.apk "$DEBUG_DST"
+          "$BT_DIR/zipalign" -f -P 16 4 "$UNSIGNED" "$ALIGNED"
+          "$BT_DIR/zipalign" -c -P 16 4 "$ALIGNED"
+
+          (cd "$OUT_DIR" && sha256sum *.apk > SHA256SUMS.txt)
+          cat "$OUT_DIR/SHA256SUMS.txt"
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: openupnp-apks
+          path: |
+            app/build/outputs/apk/ci/*.apk
+            app/build/outputs/apk/ci/SHA256SUMS.txt
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Upload lint and test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openupnp-reports
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/reports/tests/testDebugUnitTest
+            dlna-core/build/reports/tests/test
+          retention-days: 7
+          if-no-files-found: ignore

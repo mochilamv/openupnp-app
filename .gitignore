@@ -1,0 +1,56 @@
+# Gradle and Kotlin build state
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+.cxx/
+
+# Signing credentials and secrets
+.signing/
+keystore.properties
+signing.properties
+google-services.json
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pk8
+*.pem
+*.key
+*.secret
+
+# Compiled binaries and release artifacts
+*.apk
+*.aab
+*.ap_
+*.idsig
+*.dex
+*.class
+*.hprof
+
+# IDE and OS metadata
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Analysis, test, and runtime caches
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+captures/
+*.log
+*.tmp
+*.bak
+
+# Local working drafts and unshipped assets
+Utils/
