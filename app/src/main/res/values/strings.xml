@@ -122,6 +122,9 @@
     <string name="settings_subfolders_title">Incluir subpastas</string>
     <string name="settings_subfolders_subtitle">Indexa arquivos dentro de diretórios internos.</string>
 
+    <string name="settings_disable_vibration_title">Desligar vibração de ativação</string>
+    <string name="settings_disable_vibration_subtitle">Desativa a vibração ao ligar ou desligar o servidor.</string>
+
     <string name="settings_dynamic_colors_title">Tema de cores dinâmicas</string>
     <string name="settings_dynamic_colors_subtitle">Usa as cores do papel de parede (Monet)</string>
     <string name="settings_accent_hex_title">Cor de destaque (Hex)</string>

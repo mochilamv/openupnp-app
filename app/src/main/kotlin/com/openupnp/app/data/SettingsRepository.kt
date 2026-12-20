@@ -51,6 +51,7 @@ data class AppSettings(
     val friendlyName: String = DlnaDefaults.FRIENDLY_NAME,
     val httpPort: Int = DlnaDefaults.HTTP_PORT,
     val includeSubfolders: Boolean = DlnaDefaults.INCLUDE_SUBFOLDERS,
+    val disableActivationVibration: Boolean = false,
     val accentMode: AccentMode = AccentMode.MONET,
     val customAccentHex: String = "",
     val safTreeUri: String? = null,
@@ -63,6 +64,7 @@ class SettingsRepository(private val context: Context) {
         val FRIENDLY_NAME = stringPreferencesKey("friendly_name")
         val HTTP_PORT = intPreferencesKey("http_port")
         val INCLUDE_SUBFOLDERS = booleanPreferencesKey("include_subfolders")
+        val DISABLE_ACTIVATION_VIBRATION = booleanPreferencesKey("disable_activation_vibration")
         val ACCENT_MODE = stringPreferencesKey("accent_mode")
         val CUSTOM_ACCENT_HEX = stringPreferencesKey("custom_accent_hex")
         val SAF_TREE_URI = stringPreferencesKey("saf_tree_uri")
@@ -88,6 +90,7 @@ class SettingsRepository(private val context: Context) {
             friendlyName = rawName.ifEmpty { DlnaDefaults.FRIENDLY_NAME },
             httpPort = safePort,
             includeSubfolders = prefs[Keys.INCLUDE_SUBFOLDERS] ?: DlnaDefaults.INCLUDE_SUBFOLDERS,
+            disableActivationVibration = prefs[Keys.DISABLE_ACTIVATION_VIBRATION] ?: false,
             accentMode = effectiveMode,
             customAccentHex = effectiveHex,
             safTreeUri = prefs[Keys.SAF_TREE_URI]?.takeIf { it.isNotBlank() },
@@ -117,6 +120,7 @@ class SettingsRepository(private val context: Context) {
         friendlyName: String,
         httpPort: Int,
         includeSubfolders: Boolean,
+        disableActivationVibration: Boolean? = null,
         accentMode: AccentMode? = null,
         customAccentHex: String? = null,
     ) {
@@ -126,6 +130,9 @@ class SettingsRepository(private val context: Context) {
             prefs[Keys.FRIENDLY_NAME] = normalizedName
             prefs[Keys.HTTP_PORT] = safePort
             prefs[Keys.INCLUDE_SUBFOLDERS] = includeSubfolders
+            if (disableActivationVibration != null) {
+                prefs[Keys.DISABLE_ACTIVATION_VIBRATION] = disableActivationVibration
+            }
             if (accentMode != null) {
                 val cleanHex = HexColorValidator.normalize(customAccentHex.orEmpty())
                 val resolvedHex = if (HexColorValidator.isValid(cleanHex)) cleanHex else ""
@@ -155,6 +162,7 @@ class SettingsRepository(private val context: Context) {
             prefs[Keys.FRIENDLY_NAME] = DlnaDefaults.FRIENDLY_NAME
             prefs[Keys.HTTP_PORT] = DlnaDefaults.HTTP_PORT
             prefs[Keys.INCLUDE_SUBFOLDERS] = DlnaDefaults.INCLUDE_SUBFOLDERS
+            prefs[Keys.DISABLE_ACTIVATION_VIBRATION] = false
             prefs[Keys.ACCENT_MODE] = AccentMode.MONET.name
             prefs[Keys.CUSTOM_ACCENT_HEX] = ""
         }

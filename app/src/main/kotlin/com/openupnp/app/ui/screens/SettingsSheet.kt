@@ -70,6 +70,7 @@ fun SettingsSheet(
         friendlyName: String,
         port: Int,
         includeSubfolders: Boolean,
+        disableActivationVibration: Boolean,
         accentMode: AccentMode,
         customAccentHex: String,
     ) -> Unit,
@@ -86,6 +87,9 @@ fun SettingsSheet(
     }
     var includeSubfolders by rememberSaveable(settings.includeSubfolders) {
         mutableStateOf(settings.includeSubfolders)
+    }
+    var disableActivationVibration by rememberSaveable(settings.disableActivationVibration) {
+        mutableStateOf(settings.disableActivationVibration)
     }
     var dynamicColors by rememberSaveable(settings.accentMode) {
         mutableStateOf(settings.accentMode == AccentMode.MONET)
@@ -261,6 +265,46 @@ fun SettingsSheet(
                     Switch(
                         checked = includeSubfolders,
                         onCheckedChange = { includeSubfolders = it },
+                        colors = switchColors,
+                    )
+                }
+
+                // Disable activation vibration toggle card
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .gradientCard(
+                            brush = extendedColors.cardGrad,
+                            borderColor = extendedColors.cardBorder,
+                            shape = RoundedCornerShape(18.dp),
+                        )
+                        .padding(horizontal = 14.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_disable_vibration_title),
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                            color = extendedColors.textPrimary,
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_disable_vibration_subtitle),
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                            color = extendedColors.textSecondary,
+                        )
+                    }
+                    Switch(
+                        checked = disableActivationVibration,
+                        onCheckedChange = { disableActivationVibration = it },
                         colors = switchColors,
                     )
                 }
@@ -511,6 +555,7 @@ fun SettingsSheet(
                             friendlyName = DlnaDefaults.FRIENDLY_NAME
                             portInput = DlnaDefaults.HTTP_PORT.toString()
                             includeSubfolders = DlnaDefaults.INCLUDE_SUBFOLDERS
+                            disableActivationVibration = false
                             dynamicColors = true
                             hexInput = ""
                         }
@@ -534,6 +579,7 @@ fun SettingsSheet(
                                 friendlyName.trim().ifEmpty { DlnaDefaults.FRIENDLY_NAME },
                                 validPort,
                                 includeSubfolders,
+                                disableActivationVibration,
                                 nextMode,
                                 nextHex,
                             )

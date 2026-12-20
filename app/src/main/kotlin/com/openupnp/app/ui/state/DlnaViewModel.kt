@@ -190,6 +190,7 @@ class DlnaViewModel(application: Application) : AndroidViewModel(application) {
         friendlyName: String,
         port: Int,
         includeSubfolders: Boolean,
+        disableActivationVibration: Boolean,
         accentMode: AccentMode,
         customAccentHex: String,
     ) {
@@ -199,6 +200,7 @@ class DlnaViewModel(application: Application) : AndroidViewModel(application) {
                 friendlyName = friendlyName,
                 httpPort = port,
                 includeSubfolders = includeSubfolders,
+                disableActivationVibration = disableActivationVibration,
                 accentMode = accentMode,
                 customAccentHex = customAccentHex,
             )

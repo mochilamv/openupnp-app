@@ -172,11 +172,12 @@ class MainActivity : ComponentActivity() {
                             settings = settings,
                             isBatteryExempt = isBatteryExempt,
                             onDismiss = { showSettings = false },
-                            onSave = { name, port, subfolders, accentMode, customHex ->
+                            onSave = { name, port, subfolders, disableVibration, accentMode, customHex ->
                                 viewModel.saveSettings(
                                     friendlyName = name,
                                     port = port,
                                     includeSubfolders = subfolders,
+                                    disableActivationVibration = disableVibration,
                                     accentMode = accentMode,
                                     customAccentHex = customHex,
                                 )

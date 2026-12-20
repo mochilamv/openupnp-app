@@ -2,6 +2,9 @@ package com.openupnp.app.service
 
 import android.content.Context
 import android.net.wifi.WifiManager
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.VibratorManager
 import com.openupnp.app.R
 import com.openupnp.app.data.AppSettings
 import com.openupnp.app.data.NetworkInfoProvider
@@ -214,6 +217,7 @@ class DlnaServerController(
                     error = null,
                 )
                 _serverStatus.value = running
+                vibrateStateChange(settings)
                 appendLog(
                     LogSource.SYSTEM,
                     "START",
@@ -229,10 +233,11 @@ class DlnaServerController(
     }
 
     suspend fun stopServer() = lifecycleMutex.withLock {
-        stopServerLocked()
+        stopServerLocked(emitVibration = true)
     }
 
-    private suspend fun stopServerLocked() {
+    private suspend fun stopServerLocked(emitVibration: Boolean) {
+        val wasRunning = _serverStatus.value.state == ServerState.RUNNING
         withContext(Dispatchers.IO) {
             stopEnginesLocked()
         }
@@ -246,6 +251,9 @@ class DlnaServerController(
             activeFriendlyName = settings.friendlyName,
             error = null,
         )
+        if (emitVibration && wasRunning) {
+            vibrateStateChange(settings)
+        }
         appendLog(LogSource.SYSTEM, "STOP", "Server stopped cleanly", null)
     }
 
@@ -256,8 +264,13 @@ class DlnaServerController(
     }
 
     suspend fun restartServer(foregroundActive: Boolean): ServerRuntimeStatus = lifecycleMutex.withLock {
-        stopServerLocked()
-        startServerLocked(foregroundActive)
+        val wasRunning = _serverStatus.value.state == ServerState.RUNNING
+        stopServerLocked(emitVibration = false)
+        val result = startServerLocked(foregroundActive)
+        if (wasRunning && result.state != ServerState.RUNNING) {
+            vibrateStateChange(settingsRepository.settingsFlow.first())
+        }
+        result
     }
 
     fun clearLogs() {
@@ -388,6 +401,20 @@ class DlnaServerController(
             )
     }
 
+    private fun vibrateStateChange(settings: AppSettings) {
+        if (settings.disableActivationVibration) return
+        val vibratorManager = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+            ?: return
+        val vibrator = vibratorManager.defaultVibrator
+        if (!vibrator.hasVibrator()) return
+        val effect = VibrationEffect.createOneShot(
+            STATE_CHANGE_VIBRATION_MS,
+            VibrationEffect.DEFAULT_AMPLITUDE,
+        )
+        val attributes = VibrationAttributes.createForUsage(VibrationAttributes.USAGE_TOUCH)
+        runCatching { vibrator.vibrate(effect, attributes) }
+    }
+
     private fun appendLog(source: LogSource, method: String, detail: String, statusCode: Int?) {
         val entry = ServerLogEntry(
             id = logIdGen.getAndIncrement(),
@@ -406,5 +433,9 @@ class DlnaServerController(
             }
             next
         }
+    }
+
+    companion object {
+        private const val STATE_CHANGE_VIBRATION_MS = 85L
     }
 }
